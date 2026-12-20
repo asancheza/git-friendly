@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn staged changes into thoughtful Git commits. A tiny Bash tool for Copilot CLI and Claude Code, with you in control.">
+  <meta name="color-scheme" content="dark light">
+  <title>Git Friendly - Your changes. Better commits.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement"><span><strong>A little less friction.</strong> A little more meaning.</span><a href="https://github.com/asancheza/git-friendly">Open source &nearr;</a></div>
+  <div class="shell">
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">&gt;_</span>Git Friendly</a>
+        <div class="nav-links"><a href="#features">Product</a><a href="#workflow">Workflow</a><a href="#guide">Guide</a><button id="theme-toggle" type="button" aria-label="Switch color theme" hidden>Theme</button></div>
+        <a class="button primary small" href="#install">Get started <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="eyebrow"><span class="dot"></span> Small tool. Thoughtful history.</div>
+        <h1 id="hero-title">Your changes.<br><span>Better commits.</span></h1>
+        <p class="hero-copy">You write the code. Your AI helps find the words.<br>A friendly Git command, with you in control.</p>
+        <div class="hero-actions"><div class="buttons"><a class="button primary" href="#install">Install Git Friendly &rarr;</a><a class="button" href="https://github.com/asancheza/git-friendly">Explore the source &nearr;</a></div><span class="pill"><span class="dot"></span> Bash &middot; Copilot &middot; Claude</span></div>
+        <figure class="terminal hero-terminal">
+          <div class="terminal-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/your-project</span><span class="terminal-label">Illustrative session</span></div>
+          <pre aria-label="Example of reviewing and accepting a commit"><code><span class="prompt">$</span> git add src/search.ts
+<span class="prompt">$</span> git friendly
+
+ src/search.ts | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+<span class="muted">Provider:</span> copilot
+<span class="muted">Send this diff? [y/N]</span> <span class="green">y</span>
+
+<span class="muted">--- Proposed commit message ---</span>
+<span class="green">fix(search): handle empty queries</span>
+
+Return early when the query is blank to avoid unnecessary requests.
+<span class="muted">-------------------------------</span>
+
+<span class="muted">[c] Commit, [e] Edit in Git editor and commit, [Enter] Cancel:</span> <span class="green">c</span></code></pre>
+          <figcaption>Illustrative example, not a live AI request. Your diff stays put until you say yes.</figcaption>
+        </figure>
+      </section>
+      <section id="features" class="section wrap" aria-labelledby="features-title">
+        <div class="intro"><div><div class="eyebrow">Less ceremony. More clarity.</div><h2 id="features-title">Good history.<br>Without the blank page.</h2></div><p>One command connects your staged diff to the AI CLI you already use. No runtime packages. No background agent. No surprise push.</p></div>
+        <div class="grid">
+          <article class="card"><div class="feature-symbol" aria-hidden="true">+ / &minus;</div><span class="number">01 / Focus</span><h3>Only what you staged.</h3><p>The proposal comes from <code>git diff --cached</code>. Unstaged files stay untouched. You choose the scope before asking for words.</p></article>
+          <article class="card"><div class="feature-symbol" aria-hidden="true">&gt;_</div><span class="number">02 / Connect</span><h3>Your existing AI CLI.</h3><p>Detects Copilot first, then Claude Code. Choose a provider explicitly when you want. Authentication errors are visible, never silently bypassed.</p></article>
+          <article class="card"><div class="feature-symbol" aria-hidden="true">[ c / e ]</div><span class="number">03 / Decide</span><h3>You have the final word.</h3><p>Review the message. Accept it, edit it in your Git editor, or cancel. Your hooks and signing settings still apply.</p></article>
+        </div>
+      </section>
+      <section id="workflow" class="section wrap" aria-labelledby="workflow-title">
+        <div class="intro"><div><div class="eyebrow">Fits the way you work</div><h2 id="workflow-title">Stage. Review.<br>Make it yours.</h2></div><p>Conventional Commit subjects, a short body when useful, and no generated attribution trailers. The AI suggests; Git still does Git.</p></div>
+        <div class="steps">
+          <article><span class="number">01</span><h3>Select the changes</h3><pre><code>git add src/search.ts</code></pre><p>Small commits make better context. Diffs over 60,000 bytes are rejected, not truncated.</p></article>
+          <article><span class="number">02</span><h3>Find the words</h3><pre><code>git friendly</code></pre><p>Review the file summary, then approve sending your staged diff to the provider.</p></article>
+          <article><span class="number">03</span><h3>Keep the final say</h3><pre><code>c &middot; commit   e &middot; edit</code></pre><p>Enter cancels. Changed index or HEAD? The tool asks you to start again.</p></article>
+        </div>
+      </section>
+      <section id="install" class="section wrap" aria-labelledby="install-title">
+        <div class="intro"><div><div class="eyebrow">No build. No sudo.</div><h2 id="install-title">A tiny install.<br>Every repository.</h2></div><div><p>Bash, Git, curl, and an authenticated Copilot CLI or Claude Code. macOS or Linux. Installed to <code>~/.local/bin</code>, with a global Git alias.</p><p class="small">Inspect downloaded scripts before running them. HTTPS downloads follow <code>main</code>; no signed releases or verified checksums yet.</p></div></div>
+        <div class="command-row"><pre><code id="install-command">curl -fsSL https://raw.githubusercontent.com/asancheza/git-friendly/main/install.sh -o /tmp/install-git-friendly.sh
+# Review the script before running it:
+sh /tmp/install-git-friendly.sh</code></pre><button type="button" data-copy="install-command" hidden>Copy</button></div>
+        <div class="install-links"><a href="https://github.com/asancheza/git-friendly/blob/main/install.sh">Inspect the installer &nearr;</a><a href="https://github.com/github/copilot-cli">Get Copilot CLI &nearr;</a><a href="https://code.claude.com/docs/en/overview">Get Claude Code &nearr;</a></div>
+        <aside class="notice"><strong>Local command. Cloud AI.</strong> Your staged diff is sent to the chosen AI provider after confirmation. Do not send secrets or confidential code. Provider policies and billing apply.</aside>
+      </section>
+      <section id="guide" class="section wrap" aria-labelledby="guide-title">
+        <div class="intro"><div><div class="eyebrow">The practical guide</div><h2 id="guide-title">Small surface.<br>Clear boundaries.</h2></div><p>Everything you need to use the command, understand its limits, and keep your workflow predictable.</p></div>
+        <div class="guide-grid">
+          <article><h3>Choose your provider</h3><pre><code>git friendly --provider copilot
+git friendly --provider claude</code></pre><p>Auto-detection uses the first installed supported CLI, not the first logged-in account. If it fails, the error is shown; choose another explicitly.</p></article>
+          <article><h3>Just the proposal</h3><pre><code>git friendly --preview
+git friendly -h</code></pre><p>Preview still needs permission to send the diff, but never creates a commit. Run help from anywhere.</p></article>
+          <article><h3>Make the message yours</h3><p>Choose <code>e</code> to open Git's editor and commit after saving. Git honors <code>GIT_EDITOR</code> and <code>core.editor</code>. Delete the whole message to abort. Normal hooks and signing settings remain enabled.</p></article>
+          <article><h3>Know the limits</h3><p>No automatic staging, pushing, or amending. Interactive terminal required. Diffs above 60,000 bytes and malformed AI responses are rejected. Generated subjects are Conventional Commits in English.</p></article>
+          <article><h3>Understand the data path</h3><p>AI tools are disabled and generation runs in a private temporary directory, not your repository. Temporary files are removed; provider logs or CLI history may persist. This is not an OS sandbox. Copilot's prompt may be visible in local process arguments.</p></article>
+          <article><h3>Remove it cleanly</h3><pre><code>git config --global --unset alias.friendly
+rm "$HOME/.local/bin/git-friendly"</code></pre><p>The installer does not change your shell configuration. Rerun it to update; a different existing Git alias will not be replaced.</p></article>
+        </div>
+      </section>
+      <section class="closing wrap"><div class="eyebrow">Keep the history human</div><h2>Less staring at the prompt.<br>More shipping your work.</h2><div class="buttons"><a class="button primary" href="#install">Get started &rarr;</a><a class="button" href="https://github.com/asancheza/git-friendly/blob/main/README.md">Read the README &nearr;</a></div></section>
+    </main>
+    <footer class="wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">&gt;_</span>Git Friendly</a><div><a href="https://github.com/asancheza/git-friendly">Source</a><a href="https://github.com/asancheza/git-friendly/issues">Issues</a><a href="https://github.com/asancheza/git-friendly/blob/main/LICENSE">MIT license</a></div><p>A small tool for thoughtful commits.</p></footer>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
